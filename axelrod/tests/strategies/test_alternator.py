@@ -1,0 +1,33 @@
+"""Tests for the Alternator strategy."""
+
+import axelrod
+
+from .test_player import TestPlayer
+
+C, D = axelrod.Action.C, axelrod.Action.D
+
+
+class TestAlternator(TestPlayer):
+
+    name = "Alternator"
+    player = axelrod.Alternator
+    expected_classifier = {
+        "memory_depth": 1,
+        "stochastic": False,
+        "makes_use_of": set(),
+        "long_run_time": False,
+        "inspects_source": False,
+        "manipulates_source": False,
+        "manipulates_state": False,
+    }
+
+    def test_strategy(self):
+        actions = [(C, C), (D, C)] * 5
+        self.versus_test(axelrod.Cooperator(), expected_actions=actions)
+
+        actions = [(C, D), (D, D)] * 5
+        self.versus_test(axelrod.Defector(), expected_actions=actions)
+
+        opponent = axelrod.MockPlayer(actions=[D, C])
+        actions = [(C, D), (D, C)] * 5
+        self.versus_test(opponent, expected_actions=actions)
