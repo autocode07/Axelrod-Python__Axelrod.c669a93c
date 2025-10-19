@@ -36,13 +36,14 @@ class RevisedDowning(Player):
     }
 
     def __init__(self) -> None:
+        """TODO: Implement this function"""
         super().__init__()
-        self.good = 1.0
-        self.bad = 0.0
         self.nice1 = 0
         self.nice2 = 0
-        self.total_C = 0  # note the same as self.cooperations
-        self.total_D = 0  # note the same as self.defections
+        self.total_C = 0
+        self.total_D = 0
+        self.good = 0.0
+        self.bad = 0.0
 
     def strategy(self, opponent: Player) -> Action:
         round_number = len(self.history) + 1
