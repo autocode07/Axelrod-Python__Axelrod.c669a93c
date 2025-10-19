@@ -1988,77 +1988,24 @@ class SecondByRowsam(Player):
 
     - Rowsam: [Axelrod1980b]_
     """
+    name = 'Second by Rowsam'
+    classifier = {'memory_depth': float('inf'), 'stochastic': False,
+        'makes_use_of': set('game'), 'long_run_time': False,
+        'inspects_source': False, 'manipulates_source': False,
+        'manipulates_state': False}
 
-    name = "Second by Rowsam"
-    classifier = {
-        "memory_depth": float("inf"),
-        "stochastic": False,
-        "makes_use_of": set("game"),
-        "long_run_time": False,
-        "inspects_source": False,
-        "manipulates_source": False,
-        "manipulates_state": False,
-    }
-
-    def __init__(self) -> None:
-        super().__init__()
-        self.mode = "Normal"
-        self.distrust_points = 0
-        self.current_score = 0
-        self.opponent_score = 0
+    def __init__(self) ->None:
+        """TODO: Implement this function"""
+        pass
 
     def _score_last_round(self, opponent: Player):
         """Updates the scores for each player."""
-        game = self.match_attributes["game"]
-        last_round = (self.history[-1], opponent.history[-1])
-        scores = game.score(last_round)
-        self.current_score += scores[0]
-        self.opponent_score += scores[1]
+        """TODO: Implement this function"""
+        pass
 
-    def strategy(self, opponent: Player) -> Action:
-        turn = len(self.history) + 1
-        if turn > 1:
-            self._score_last_round(opponent)
-
-        if self.mode == "Defect":
-            return D
-
-        if self.mode == "Coop Def Cycle 1":
-            self.mode = "Coop Def Cycle 2"
-            return C
-
-        if self.mode == "Coop Def Cycle 2":
-            self.mode = "Normal"
-            return D
-
-        # Opportunity for distrust to cool off.
-        if turn % 18 == 0:
-            if self.distrust_points >= 3:
-                self.distrust_points -= 1
-
-        # In normal mode, only check for strategy updates every sixth turn.
-        if turn % 6 != 0:
-            return C
-
-        points_per_turn = self.current_score / turn  # Off by one
-        if points_per_turn < 1.0:
-            self.distrust_points += 5
-        elif points_per_turn < 1.5:
-            self.distrust_points += 3
-        elif points_per_turn < 2.0:
-            self.distrust_points += 2
-        elif points_per_turn < 2.5:
-            self.distrust_points += 1
-        else:
-            # Continue Cooperating
-            return C
-
-        if self.distrust_points >= 7:
-            self.mode = "Defect"
-        else:
-            # Def this time, then coop, then def.
-            self.mode = "Coop Def Cycle 1"
-        return D
+    def strategy(self, opponent: Player) ->Action:
+        """TODO: Implement this function"""
+        pass
 
 
 class SecondByAppold(Player):

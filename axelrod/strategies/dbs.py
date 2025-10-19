@@ -117,49 +117,6 @@ class DBS(Player):
             (D, D): ([0], [1]),
         }
 
-    def should_promote(self, r_plus, promotion_threshold=3):
-        """
-        This function determines if the move r_plus is a deterministic
-        behavior of the opponent, and then returns True, or if r_plus
-        is due to a random behavior (or noise) which would require a
-        probabilistic rule, in which case it returns False.
-
-        To do so it looks into the game history: if the k last times
-        when the opponent was in the same situation than in r_plus it
-        played the same thing then then r_plus is considered as a
-        deterministic rule (where K is the user-defined promotion_threshold).
-
-        Parameters
-
-        r_plus: tuple of (tuple of actions.Action, actions.Action)
-            example: ((C, C), D)
-            r_plus represents one outcome of the history, and the
-            following move played by the opponent.
-        promotion_threshold: int, optional
-            Number of successive observations needed to promote an
-            opponent behavior as a deterministic rule. Default is 3.
-        """
-        if r_plus[1] == C:
-            opposite_action = 0
-        elif r_plus[1] == D:
-            opposite_action = 1
-        k = 1
-        count = 0
-        # We iterate on the history, while we do not encounter
-        # counter-examples of r_plus, i.e. while we do not encounter
-        # r_minus
-        while k < len(self.history_by_cond[r_plus[0]][0]) and not (
-            self.history_by_cond[r_plus[0]][0][1:][-k] == opposite_action
-            and self.history_by_cond[r_plus[0]][1][1:][-k] == 1
-        ):
-            # We count every occurrence of r_plus in history
-            if self.history_by_cond[r_plus[0]][1][1:][-k] == 1:
-                count += 1
-            k += 1
-        if count >= promotion_threshold:
-            return True
-        return False
-
     def should_demote(self, r_minus, violation_threshold=4):
         """
         Checks if the number of successive violations of a deterministic
