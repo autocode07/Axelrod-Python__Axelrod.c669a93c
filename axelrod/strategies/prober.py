@@ -220,34 +220,6 @@ class Prober4(Player):
         "manipulates_state": False,
     }
 
-    def __init__(self) -> None:
-        super().__init__()
-        self.init_sequence = [
-            C,
-            C,
-            D,
-            C,
-            D,
-            D,
-            D,
-            C,
-            C,
-            D,
-            C,
-            D,
-            C,
-            C,
-            D,
-            C,
-            D,
-            D,
-            C,
-            D,
-        ]
-        self.just_Ds = 0
-        self.unjust_Ds = 0
-        self.turned_defector = False
-
     def strategy(self, opponent: Player) -> Action:
         if not self.history:
             return self.init_sequence[0]
