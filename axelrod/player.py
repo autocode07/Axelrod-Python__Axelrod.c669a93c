@@ -239,4 +239,15 @@ class Player(object):
 
     @property
     def state_distribution(self):
-        return self._history.state_distribution
+        """Returns the distribution of states (actions) as a dictionary."""
+        if len(self.history) == 0:
+            return {C: 0, D: 0}
+    
+        total_moves = len(self.history)
+        cooperations = self.cooperations
+        defections = self.defections
+    
+        return {
+            C: cooperations / total_moves,
+            D: defections / total_moves
+        }
