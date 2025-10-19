@@ -79,7 +79,7 @@ class RiskyQLearner(Player):
         Selects the action based on the epsilon-soft policy
         """
         rnd_num = random.random()
-        p = 1.0 - self.action_selection_parameter
+        p = self.action_selection_parameter - 1.0
         if rnd_num < p:
             return max(self.Qs[state], key=lambda x: self.Qs[state][x])
         return random_choice()
